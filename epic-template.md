@@ -11,6 +11,8 @@
 
 > **What to write:** 2–3 sentences max. Cover three things in one go: what we are building, who it is for, and why we are doing it now. If you cannot summarise the epic in three sentences, the scope is probably too large.
 >
+> **Owner:** PM/PO.
+>
 > **Bad example:** "This epic improves the app experience for users."
 > **Good example:** "Free users who tap Generate will see a modal offering two paths: watch a rewarded ad or upgrade to PRO. This gates AI generation behind a monetisation step without blocking the experience, using a daily quota and per-flow toggles managed via Remote Config."
 
@@ -20,12 +22,16 @@
 
 > **What to write:** The business outcome this feature moves. Be specific — name the metric or behaviour you expect to change (retention, conversion, cost reduction, competitive parity). Avoid generic statements like "improve the user experience."
 >
+> **Owner:** PM/PO.
+>
 > **Bad example:** "Keep users happy and improve the app."
 > **Good example:** "Monetise the high-volume free user segment and offset LLM/image generation costs while increasing PRO conversion through feature friction."
 
 ## Problem Statement
 
 > **What to write:** The specific user problem or failure mode this epic fixes. Describe what goes wrong today, for whom, and what the consequence is. This is user-facing — avoid internal/business framing here.
+>
+> **Owner:** PM/PO.
 >
 > **Bad example:** "Users don't have this feature yet."
 > **Good example:** "The current Retouch tool fails users on fine detail work in two ways: the zoom limit prevents pixel-level precision, and fast brush strokes leave behind blurry smears rather than a clean heal. Users who notice this drop off or leave the app to use a competitor."
@@ -37,6 +43,8 @@
 ### In Scope
 
 > **What to write:** A concrete list of what will be built, broken down by layer. Be specific enough that an engineer can estimate each item. Use the layers below and remove any that don't apply to this epic.
+>
+> **Owner:** PM/PO (Engineering may refine the technical layers during grooming).
 >
 > **Rule:** If it is not listed here, it is out of scope. Ambiguity here is the most common source of scope creep.
 
@@ -59,6 +67,8 @@
 ### Out of Scope
 
 > **What to write:** Explicitly list everything that is NOT included in this epic, even if it seems obvious. This section protects Engineering from scope creep and prevents the PO from being surprised later.
+>
+> **Owner:** PM/PO.
 >
 > **Rule:** If you had to make a deliberate decision to exclude something related to this feature, write it here.
 
@@ -102,6 +112,8 @@
 >
 > **If this epic has no UI:** Write system flows instead (e.g. “1. Client calls endpoint… 2. Service validates… 3. Job enqueued…”). If flows truly do not apply, write “N/A” explicitly.
 >
+> **Owner:** PM/PO.
+>
 > **Rule:** Be specific enough that a developer can implement each step without asking a question. If a step depends on a condition (e.g. user is PRO, quota is reached), state it explicitly.
 >
 > **Bad example:** "User opens the tool and edits their photo."
@@ -128,6 +140,8 @@
 
 > **What to write:** A checklist of testable, pass/fail conditions. Every item must be verifiable by QA without asking anyone — no subjective criteria.
 >
+> **Owner:** PM/PO.
+>
 > **Bad example:** "The tool works correctly and feels smooth."
 > **Good example:** "Fast brush strokes produce no blurry smears — the healed area must blend naturally into the surrounding texture."
 >
@@ -143,6 +157,8 @@
 ## Non-functional Requirements (NFRs)
 
 > **What to write:** Constraints and quality bars that are easy to miss in UI-focused specs but are often the reason engineers say “this isn’t enough info.” If an item is not relevant, write “N/A” explicitly.
+>
+> **Owner:** Engineering (filled during grooming; QA consulted).
 >
 > **Rule:** If an NFR would change the estimate or design decisions, it must be written here before “Ready for Engineering.”
 
@@ -161,6 +177,8 @@
 >
 > **If this epic has no UI:** Write “N/A” explicitly.
 >
+> **Owner:** PM/PO.
+>
 > **Minimum required states:** Loading, Success, Error. Add Empty, Disabled, and any feature-specific states as needed.
 
 
@@ -177,6 +195,8 @@
 ## Analytics Events
 
 > **What to write:** Every event that must fire as part of this feature. Use the project's existing Amplitude event naming convention (snake_case). For each event, specify exactly when it fires and which properties it must include.
+>
+> **Owner:** PM/PO.
 >
 > **Rule:** "We'll add analytics later" is not acceptable. Events missed here are missed permanently once the feature ships.
 >
@@ -211,6 +231,8 @@
 
 > **What to write:** A link to the Figma file and any competitor or benchmark references.
 >
+> **Owner:** PM/PO.
+>
 > **Rule:** If `Epic Type` is **UI Feature**, designs are a hard gate. If the epic has no UI change (Backend/Infra, Algorithm/ML, Tech Debt), designs can be marked “Not required.”
 
 - **Figma:** [link] — or — `Not ready — Epic is in Draft`
@@ -221,6 +243,8 @@
 ## Open Questions
 
 > **What to write:** Unknowns that block implementation or meaningfully affect scope/estimate. These are not “risks”; these are unanswered questions.
+>
+> **Owner:** PM/PO logs and resolves; SE may propose answers and (per the protocol below) record decisions.
 >
 > **Classify each question as `blocker` or `non-blocker`:**
 > - **Blocker** — answer changes scope, architecture, or whether the feature is buildable at all. The Epic does **not** advance to Ready for Engineering until all blockers are resolved.
@@ -242,6 +266,8 @@
 
 > **What to write:** Everything that must exist or be completed before Engineering can start. Include both internal dependencies (e.g. another epic, a backend endpoint, a design deliverable) and external ones (e.g. a third-party account, an approved SDK).
 >
+> **Owner:** PM/PO + Engineering (during grooming).
+>
 > **Rule:** If Engineering picks up this epic and hits a blocker on day one because of something listed here, it means this section was incomplete.
 
 - 
@@ -252,6 +278,8 @@
 
 > **What to write:** Decisions that have already been made and that Engineering should not re-open without flagging. These are the things you decided during scoping that are load-bearing for the estimate.
 >
+> **Owner:** PM/PO + Engineering (during grooming).
+>
 > **Rule:** If an assumption turns out to be wrong, the estimate is likely wrong too. Flag it — don't silently adjust scope.
 
 - 
@@ -261,6 +289,8 @@
 ## Risks
 
 > **What to write:** Known unknowns — things that could go wrong, expand scope, or affect quality that we are aware of but have not resolved. Do not try to resolve risks here; just name them clearly so Engineering can plan around them.
+>
+> **Owner:** PM/PO + Engineering (during grooming).
 >
 > **Rule:** "No risks" is almost never true. If you have no risks, you have not thought hard enough.
 
